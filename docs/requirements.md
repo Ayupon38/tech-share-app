@@ -13,7 +13,7 @@
 |---|---|---|
 | id | 文字列 | 記事の一意の識別子 |
 | title | 文字列 | 記事のタイトル |
-| body | 文字列 | 本文（Markdown） |
+| content | 文字列 | 本文（Markdown） |
 | author | 文字列 | 投稿者名 |
 | createdAt | 文字列 | 作成日 |
 

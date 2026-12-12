@@ -3,14 +3,14 @@
     {
       "id": "1",
       "title": "React Hooksの完全理解",
-      "body": "## useStateとは\n\n状態を管理するための仕組みです。\n\n- useState\n- useEffect\n- useContext\n\nreact を使うときの基本です。",
+      "content": "## useStateとは\n\n状態を管理するための仕組みです。\n\n- useState\n- useEffect\n- useContext\n\nreact を使うときの基本です。",
       "author": "Tech Taro",
       "createdAt": "2026-05-14"
     },
     {
       "id": "2",
       "title": "Tailwind CSSで爆速コーディング",
-      "body": "クラス名を書くだけでスタイルが当たります。",
+      "content": "クラス名を書くだけでスタイルが当たります。",
       "author": "Front Engineer",
       "createdAt": "2026-05-15"
     }
