@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { useAuth } from '../contexts/AuthContext';
-
-const API_URL = import.meta.env.VITE_API_URL;
+import { getArticle, createArticle, updateArticle } from '../api';
 
 export default function Editor() {
   const { id } = useParams();
@@ -12,6 +11,8 @@ export default function Editor() {
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const isEditMode = Boolean(id);
 
   useEffect(() => {
@@ -20,18 +21,24 @@ export default function Editor() {
       return;
     }
     if (isEditMode) {
-      fetch(`${API_URL}/articles/${id}`)
-        .then((res) => res.json())
+      getArticle(id)
         .then((data) => {
           setTitle(data.title);
           setContent(data.content);
-        });
+        })
+        .catch(() => setError('記事を取得できませんでした。'));
     }
   }, [id, isEditMode, user, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!title || !content) return alert('タイトルと本文を入力してください');
+    if (!title || !content) {
+      setError('タイトルと本文を入力してください');
+      return;
+    }
+
+    setError('');
+    setSubmitting(true);
 
     const articleData = {
       title,
@@ -40,15 +47,17 @@ export default function Editor() {
       createdAt: isEditMode ? undefined : new Date().toISOString().split('T')[0],
     };
 
-    const url = isEditMode ? `${API_URL}/articles/${id}` : `${API_URL}/articles`;
-    const method = isEditMode ? 'PATCH' : 'POST';
-
-    await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(articleData),
-    });
-    navigate('/');
+    try {
+      if (isEditMode) {
+        await updateArticle(id, articleData);
+      } else {
+        await createArticle(articleData);
+      }
+      navigate('/');
+    } catch {
+      setError('保存に失敗しました。時間をおいて、もう一度お試しください。');
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -59,11 +68,18 @@ export default function Editor() {
         </h1>
         <button
           type="submit"
-          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold"
+          disabled={submitting}
+          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold disabled:opacity-50 disabled:cursor-wait"
         >
-          {isEditMode ? '更新する' : '投稿する'}
+          {submitting ? '送信中...' : isEditMode ? '更新する' : '投稿する'}
         </button>
       </div>
+
+      {error && (
+        <p className="p-3 rounded border border-red-200 bg-red-50 text-red-700">
+          {error}
+        </p>
+      )}
 
       <input
         type="text"
