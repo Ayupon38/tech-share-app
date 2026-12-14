@@ -1,16 +1,30 @@
-# React + Vite
+# TechShare
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. アプリの概要
+【1〜2行で、何ができるアプリか。誰が、何をするためのものか】
 
-Currently, two official plugins are available:
+## 2. デモ
+- 公開URL：https://tech-share-app-umber.vercel.app/
+- API：https://tech-share-api-svza.onrender.com
+- 注意：APIは無料プランのため、最初の表示に30秒ほどかかります
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 3. 技術スタックと選んだ理由
+| 技術 | 選んだ理由 |
+|---|---|
+| React / Vite | 【理由】 |
+| Tailwind CSS | 【理由。「CSSがスムーズだった」の中身】 |
+| json-server | 【理由】 |
+| Vercel / Render | 【理由】 |
 
-## React Compiler
+## 4. 工夫した点・難しかった点
+### 工夫した点
+- 【何をしたか → なぜしたか → どうなったか】
+### 難しかった点
+- 【ツールの準備で不安だったこと → どう確認したか】
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 5. ローカルでの起動手順
+1. リポジトリを取得する
+2. `npm install`
+3. プロジェクトの直下に `.env` を作り、`VITE_API_URL=（APIのURL）` と書く
+4. `npm run server` でAPIを起動する
+5. 別のタブで `npm run dev` を起動する
