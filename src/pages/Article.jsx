@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
 import { useAuth } from '../contexts/AuthContext';
 import { getArticle, deleteArticle } from '../api';
+import Button from '../components/atoms/Button';
+import ArticleMeta from '../components/molecules/ArticleMeta';
+import MarkdownBody from '../components/molecules/MarkdownBody';
 
 export default function Article() {
   const { id } = useParams();
@@ -49,11 +51,7 @@ export default function Article() {
     <div className="bg-white p-8 rounded-lg shadow-sm">
       <h1 className="text-4xl font-bold mb-4">{article.title}</h1>
       <div className="flex justify-between items-center mb-8 pb-4 border-b">
-        <div className="text-gray-500">
-          <span>{article.author}</span>
-          <span className="mx-2">/</span>
-          <span>{article.createdAt}</span>
-        </div>
+        <ArticleMeta author={article.author} createdAt={article.createdAt} />
         {user && user.name === article.author && (
           <div className="flex gap-2">
             <Link
@@ -62,13 +60,9 @@ export default function Article() {
             >
               編集
             </Link>
-            <button
-              onClick={handleDelete}
-              disabled={deleting}
-              className="px-4 py-2 border border-red-500 text-red-500 rounded hover:bg-red-50 disabled:opacity-50 disabled:cursor-wait"
-            >
+            <Button variant="danger" onClick={handleDelete} disabled={deleting}>
               {deleting ? '削除中...' : '削除'}
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -79,9 +73,10 @@ export default function Article() {
         </p>
       )}
 
-      <div className="prose max-w-none text-gray-800 leading-relaxed">
-        <ReactMarkdown>{article.content}</ReactMarkdown>
-      </div>
+      <MarkdownBody
+        content={article.content}
+        className="text-gray-800 leading-relaxed"
+      />
     </div>
   );
 }

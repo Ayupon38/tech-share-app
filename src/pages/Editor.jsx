@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
 import { useAuth } from '../contexts/AuthContext';
 import { getArticle, createArticle, updateArticle } from '../api';
+import Button from '../components/atoms/Button';
+import MarkdownBody from '../components/molecules/MarkdownBody';
 
 export default function Editor() {
   const { id } = useParams();
@@ -66,13 +67,9 @@ export default function Editor() {
         <h1 className="text-2xl font-bold">
           {isEditMode ? '記事の編集' : '新規記事作成'}
         </h1>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold disabled:opacity-50 disabled:cursor-wait"
-        >
+        <Button type="submit" disabled={submitting}>
           {submitting ? '送信中...' : isEditMode ? '更新する' : '投稿する'}
-        </button>
+        </Button>
       </div>
 
       {error && (
@@ -96,9 +93,9 @@ export default function Editor() {
           onChange={(e) => setContent(e.target.value)}
           className="flex-1 p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none font-mono"
         />
-        <div className="flex-1 p-4 border rounded-lg bg-white overflow-y-auto prose max-w-none">
+        <div className="flex-1 p-4 border rounded-lg bg-white overflow-y-auto">
           {content ? (
-            <ReactMarkdown>{content}</ReactMarkdown>
+            <MarkdownBody content={content} />
           ) : (
             <p className="text-gray-400">プレビュー領域</p>
           )}

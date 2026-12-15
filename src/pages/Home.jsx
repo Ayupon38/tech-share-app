@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useSearch } from '../hooks/useSearch';
 import { getArticles } from '../api';
+import ArticleCard from '../components/organisms/ArticleCard';
 
 export default function Home() {
   const [articles, setArticles] = useState([]);
@@ -39,17 +39,7 @@ export default function Home() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredArticles.map((article) => (
-          <Link
-            key={article.id}
-            to={`/articles/${article.id}`}
-            className="block bg-white p-6 rounded-lg shadow hover:shadow-md transition"
-          >
-            <h2 className="text-xl font-bold mb-2 text-gray-800">{article.title}</h2>
-            <p className="text-gray-500 text-sm mb-4">
-              {article.author} ・ {article.createdAt}
-            </p>
-            <p className="text-gray-600 line-clamp-3">{article.content}</p>
-          </Link>
+          <ArticleCard key={article.id} article={article} />
         ))}
         {!loading && !error && filteredArticles.length === 0 && (
           <p className="text-gray-500">記事が見つかりません。</p>

@@ -1,5 +1,6 @@
 import { Outlet, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import Button from '../atoms/Button';
 
 export default function Layout() {
   const { user, login, logout } = useAuth();
@@ -14,10 +15,10 @@ export default function Layout() {
               <>
                 <span className="text-sm text-gray-600">ようこそ、{user.name}さん</span>
                 <Link to="/create" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">記事を書く</Link>
-                <button onClick={logout} className="text-gray-500 hover:text-gray-800">ログアウト</button>
+                <Button variant="plain" onClick={logout}>ログアウト</Button>
               </>
             ) : (
-              <button onClick={login} className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900">ログイン</button>
+              <Button variant="dark" onClick={login}>ログイン</Button>
             )}
           </div>
         </div>
